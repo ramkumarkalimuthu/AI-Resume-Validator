@@ -8,7 +8,7 @@ import {
 const API = "https://ai-resume-validator.onrender.com/api";
 
 async function getCsrfToken() {
-  const response = await fetch(`${API}/auth/csrf`, { credentials: "same-origin" });
+  const response = await fetch(`${API}/auth/csrf`, { credentials: "include" });
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.message || "Could not start a secure request.");
   return payload.csrfToken;
@@ -76,7 +76,7 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
             : { email, password };
       const response = await fetch(`${API}/auth/${endpoint}`, {
         method: "POST",
-        credentials: "same-origin",
+        credentials: "include",
         headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
         body: JSON.stringify(body)
       });
@@ -203,7 +203,7 @@ export default function App() {
       window.history.replaceState({}, "", window.location.pathname);
     }
 
-    fetch(`${API}/auth/me`, { credentials: "same-origin" })
+    fetch(`${API}/auth/me`, { credentials: "include" })
       .then(async response => {
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.message);
@@ -225,7 +225,7 @@ export default function App() {
       const csrfToken = await getCsrfToken();
       const response = await fetch(`${API}/auth/logout`, {
         method: "POST",
-        credentials: "same-origin",
+        credentials: "include",
         headers: { "X-CSRF-Token": csrfToken }
       });
       const payload = await response.json();
@@ -260,7 +260,7 @@ export default function App() {
       const csrfToken = await getCsrfToken();
       const response = await fetch(`${API}/resume/analyze`, {
         method: "POST",
-        credentials: "same-origin",
+        credentials: "include",
         headers: { "X-CSRF-Token": csrfToken },
         body: form
       });
