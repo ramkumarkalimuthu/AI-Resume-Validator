@@ -55,7 +55,7 @@ router.post("/register", requireCsrf, authAttemptLimiter, async (req, res, next)
     }
 
     const verifyToken = randomToken();
-    const User = await User.create({
+    await User.create({
       name, email, passwordHash: await bcrypt.hash(password, 12),
       emailVerified: false,
       emailVerificationTokenHash: hashToken(verifyToken),
