@@ -4,11 +4,12 @@ import User from "../models/User.js";
 
 const SESSION_COOKIE = "resumeiq_session";
 const CSRF_COOKIE = "resumeiq_csrf";
+const COOKIE_SAME_SITE = (process.env.COOKIE_SAME_SITE ||
+  (process.env.NODE_ENV === "production" ? "none" : "lax")).toLowerCase();
 
 function cookieOptions() {
   const secure = process.env.NODE_ENV === "production";
-  const sameSite = (process.env.COOKIE_SAME_SITE || "lax").toLowerCase();
-  return { secure, sameSite, path: "/", httpOnly: true };
+  return { secure, sameSite: COOKIE_SAME_SITE, path: "/", httpOnly: true };
 }
 
 export function issueSession(res, user) {
@@ -34,7 +35,7 @@ export function setCsrfCookie(res) {
   res.cookie(CSRF_COOKIE, token, {
     httpOnly: false,
     secure: process.env.NODE_ENV === "production",
-    sameSite: (process.env.COOKIE_SAME_SITE || "lax").toLowerCase(),
+    sameSite: COOKIE_SAME_SITE,
     path: "/",
     maxAge: 2 * 60 * 60 * 1000
   });
