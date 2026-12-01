@@ -90,6 +90,15 @@ Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 
 The Vite development server proxies `/api` requests to `http://localhost:5000`.
 
+### Render deployment
+
+Configure these environment variables in Render and redeploy both services:
+
+- Backend: `CLIENT_ORIGIN=https://ai-resume-validator-1.onrender.com` (the exact frontend origin, no trailing slash) and `COOKIE_SAME_SITE=none`.
+- Frontend: `VITE_API_URL=https://ai-resume-validator.onrender.com/api`.
+
+The backend allows only the configured frontend origins. The frontend sends credentialed requests so the browser can use the backend session and CSRF cookies.
+
 ## 3. First use
 
 1. Register an account in the app.

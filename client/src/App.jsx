@@ -5,7 +5,9 @@ import {
   LogOut, UserRound, BarChart3, Sun, Moon, Monitor
 } from "lucide-react";
 
-const API = "https://ai-resume-validator.onrender.com/api";
+const API = (import.meta.env.VITE_API_URL || (import.meta.env.DEV
+  ? "/api"
+  : "https://ai-resume-validator.onrender.com/api")).replace(/\/$/, "");
 
 async function getCsrfToken() {
   const response = await fetch(`${API}/auth/csrf`, { credentials: "include" });
