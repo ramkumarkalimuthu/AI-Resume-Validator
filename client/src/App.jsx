@@ -113,7 +113,7 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
           <a className="brand auth-brand" href="#"><span className="brand-icon"><Sparkles size={19}/></span>Resume<span>IQ</span></a>
           <ThemeButton preference={themePreference} onCycle={onCycleTheme}/>
         </div>
-        <div className="eyebrow"><ShieldCheck size={15}/> PERSONAL RESUME WORKSPACE</div>
+        <div className="eyebrow"><ShieldCheck size={15}/> Personal Resume Analysis </div>
         <h1>{mode === "login" ? "Welcome back" : mode === "register" ? "Create your account" : mode === "forgot" ? "Forgot your password?" : "Set a new password"}</h1>
         <p className="auth-subtitle">
           {mode === "login" ? "Sign in to continue analyzing your resumes."
