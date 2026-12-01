@@ -4,8 +4,9 @@ import User from "../models/User.js";
 
 const SESSION_COOKIE = "resumeiq_session";
 const CSRF_COOKIE = "resumeiq_csrf";
-const COOKIE_SAME_SITE = (process.env.COOKIE_SAME_SITE ||
-  (process.env.NODE_ENV === "production" ? "none" : "lax")).toLowerCase();
+const COOKIE_SAME_SITE = process.env.NODE_ENV === "production"
+  ? "none"
+  : (process.env.COOKIE_SAME_SITE || "lax").toLowerCase();
 
 function cookieOptions() {
   const secure = process.env.NODE_ENV === "production";
