@@ -62,16 +62,25 @@ router.post("/register", requireCsrf, authAttemptLimiter, async (req, res, next)
       emailVerificationExpires: new Date(Date.now() + 24 * 60 * 60 * 1000)
     });
     const verifyUrl = `${FRONTEND_URL}/api/auth/verify-email?token=${verifyToken}`;
-    await sendSecurityEmail({
-      to: email,
-      subject: "Verify your ResumeIQ email",
-      text: `Hello ${name},\n\nVerify your email within 24 hours: ${verifyUrl}\n\nIf you did not create this account, ignore this message.`,
-      html: `<p>Hello ${escapeHtml(name)},</p><p><a href="${verifyUrl}">Verify your email address</a> (expires in 24 hours).</p><p>If you did not create this account, ignore this message.</p>`
-    });
+    let emailSent = true;
+    try {
+      await sendSecurityEmail({
+        to: email,
+        subject: "Verify your ResumeIQ email",
+        text: `Hello ${name},\n\nVerify your email within 24 hours: ${verifyUrl}\n\nIf you did not create this account, ignore this message.`,
+        html: `<p>Hello ${escapeHtml(name)},</p><p><a href="${verifyUrl}">Verify your email address</a> (expires in 24 hours).</p><p>If you did not create this account, ignore this message.</p>`
+      });
+    } catch (error) {
+      emailSent = false;
+      console.error("Verification email delivery failed after account creation:", error.message);
+    }
     return res.status(201).json({
       success: true,
       requiresEmailVerification: true,
-      message: "Account created. Check your email for a verification link before signing in."
+      emailSent,
+      message: emailSent
+        ? "Account created. Check your email for a verification link before signing in."
+        : "Account created, but the verification email could not be sent. Sign in with your email and use Resend verification email to try again."
     });
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ success: false, message: "An account with this email already exists." });

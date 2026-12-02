@@ -58,11 +58,13 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [canResendVerification, setCanResendVerification] = useState(false);
 
   function changeMode(nextMode) {
     setMode(nextMode);
     setError("");
     setNotice("");
+    setCanResendVerification(false);
   }
 
   async function submit(event) {
@@ -84,9 +86,13 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
         body: JSON.stringify(body)
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload.message || "Authentication failed.");
+      if (!response.ok) {
+        if (mode === "login" && payload.code === "EMAIL_NOT_VERIFIED") setCanResendVerification(true);
+        throw new Error(payload.message || "Authentication failed.");
+      }
       if (mode === "register") {
         setNotice(payload.message);
+        setCanResendVerification(payload.emailSent === false);
         setMode("login");
         setPassword("");
         return;
@@ -104,6 +110,28 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
       onAuthenticated(payload.user);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resendVerification() {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const csrfToken = await getCsrfToken();
+      const response = await fetch(`${API}/auth/resend-verification`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
+        body: JSON.stringify({ email })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.message || "Could not resend the verification email.");
+      setNotice(payload.message);
+    } catch (err) {
+      setError(err.message || "Could not resend the verification email. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -142,6 +170,12 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
           {mode === "login" ? "Don't have an account?" : "Already registered?"}
           <button type="button" onClick={() => changeMode(mode === "login" ? "register" : "login")}>
             {mode === "login" ? "Create account" : "Sign in"}
+          </button>
+        </p>}
+        {mode === "login" && canResendVerification && <p className="auth-switch">
+          Didn't receive the email?
+          <button type="button" onClick={resendVerification} disabled={busy || !email.trim()}>
+            Resend verification email
           </button>
         </p>}
         <p className="auth-footnote">Your account and analysis count are stored in MongoDB. Passwords are securely hashed.</p>

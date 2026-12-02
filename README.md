@@ -117,7 +117,7 @@ The backend allows only the configured frontend origins. The frontend sends cred
 | POST | `/api/auth/register` | No | Create an account |
 | POST | `/api/auth/login` | No | Sign in |
 | GET | `/api/auth/csrf` | No | Obtain CSRF token cookie |
-| POST | `/api/auth/register` | CSRF token | Register and send verification email |
+| POST | `/api/auth/register` | CSRF token | Create account, then send verification email; response reports delivery status |
 | GET | `/api/auth/verify-email` | Email token | Verify email address |
 | POST | `/api/auth/resend-verification` | CSRF token | Resend verification email |
 | POST | `/api/auth/login` | CSRF token | Sign in and set HttpOnly session cookie |
