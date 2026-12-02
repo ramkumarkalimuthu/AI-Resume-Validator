@@ -48,7 +48,7 @@ Open a terminal in the project folder:
 cd backend
 ```
 
-Copy `backend/.env.example` to `backend/.env` and set these values (SMTP is required for verification and password reset emails):
+Copy `backend/.env.example` to `backend/.env` and set these values (Resend is used for verification and password reset emails; verify your sending domain in Resend):
 
 ```env
 PORT=5000
@@ -60,11 +60,8 @@ JWT_SECRET=replace_with_a_random_secret_at_least_32_characters
 JWT_EXPIRES_IN=1d
 FRONTEND_URL=http://localhost:5173
 COOKIE_SAME_SITE=lax
-SMTP_HOST=your_smtp_host
-SMTP_PORT=587
-SMTP_USER=your_smtp_username
-SMTP_PASS=your_smtp_password
-MAIL_FROM=ResumeIQ <no-reply@yourdomain.com>
+RESEND_API_KEY=re_your_resend_api_key
+MAIL_FROM=ResumeIQ <no-reply@your-verified-domain.com>
 ```
 
 Install dependencies and start the API:
