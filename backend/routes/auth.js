@@ -61,7 +61,7 @@ router.post("/register", requireCsrf, authAttemptLimiter, async (req, res, next)
       emailVerificationTokenHash: hashToken(verifyToken),
       emailVerificationExpires: new Date(Date.now() + 24 * 60 * 60 * 1000)
     });
-    const verifyUrl = `${FRONTEND_URL}/api/auth/verify-email?token=${verifyToken}`;
+    const verifyUrl = `${FRONTEND_URL}/?verifyToken=${verifyToken}`;
     let emailSent = true;
     try {
       await sendSecurityEmail({
@@ -119,7 +119,7 @@ router.post("/resend-verification", requireCsrf, authAttemptLimiter, async (req,
       user.emailVerificationTokenHash = hashToken(token);
       user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
       await user.save();
-      const url = `${FRONTEND_URL}/api/auth/verify-email?token=${token}`;
+      const url = `${FRONTEND_URL}/?verifyToken=${token}`;
       await sendSecurityEmail({
         to: email, subject: "Verify your ResumeIQ email",
         text: `Verify your email within 24 hours: ${url}`,

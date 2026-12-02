@@ -91,7 +91,7 @@ The Vite development server proxies `/api` requests to `http://localhost:5000`.
 
 Configure these environment variables in Render and redeploy both services:
 
-- Backend: `CLIENT_ORIGIN=https://ai-resume-validator-1.onrender.com` (the exact frontend origin, no trailing slash). Production session and CSRF cookies use `SameSite=None; Secure` automatically for the cross-origin frontend.
+- Backend: set `CLIENT_ORIGIN` to the exact frontend origin (no trailing slash), `FRONTEND_URL` to that same frontend URL, and set `RESEND_API_KEY` plus `MAIL_FROM` to a sender address on a domain verified in Resend. Production session and CSRF cookies use `SameSite=None; Secure` automatically for the cross-origin frontend.
 - Frontend: `VITE_API_URL=https://ai-resume-validator.onrender.com` (the client adds `/api` automatically; including `/api` also works).
 
 The backend allows only the configured frontend origins. The frontend sends credentialed requests so the browser can use the backend session and CSRF cookies.
