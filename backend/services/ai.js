@@ -59,7 +59,7 @@ ${jobDescription || "Not provided"}
 </job_description>`;
 
   const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    model: process.env.GEMINI_MODEL || "gemini-3.1-flash-lite" || "gemini-3.1-flash" || "gemini-3.5-flash-lite",
     contents: prompt,
     config: { responseMimeType: "application/json", responseSchema: schema, temperature: 0.2 }
   });
