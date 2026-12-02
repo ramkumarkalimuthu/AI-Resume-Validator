@@ -178,7 +178,7 @@ function AuthScreen({ onAuthenticated, verificationNotice, initialMode, resetTok
             Resend verification email
           </button>
         </p>}
-        <p className="auth-footnote">Your account and analysis count are stored in MongoDB. Passwords are securely hashed.</p>
+        
       </div>
     </main>
   );
